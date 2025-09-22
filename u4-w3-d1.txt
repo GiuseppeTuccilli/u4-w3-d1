@@ -1,2 +1,56 @@
 esercitazione u4-w3-d1
 
+Clienti con nome Mario:
+SELECT * FROM clienti WHERE nome='Mario'
+
+nome e cognome clienri nati nell'82:
+SELECT nome, cognome FROM clienti WHERE anno_di_nascita =1982 
+
+numero fatture con iva 20%
+SELECT COUNT (*) FROM fatture WHERE iva=20
+
+prodotti attivati nel 2017 in produzione o in commercio
+SELECT * FROM prodotti WHERE EXTRACT (YEAR FROM data_attivazione) = 2017
+ AND prodotti.in_produzione= true OR prodotti.in_commercio=true
+
+fatture <1000 euro con dati clienti
+SELECT * FROM fatture 
+INNER JOIN clienti ON fatture.id_cliente=clienti.numero_cliente 
+WHERE fatture.importo<1000
+
+fatture con nomi fornitori
+SELECT fatture.numero_fattura, fatture.importo, fatture.iva, fatture.data_fattura, fornitori.denominazione
+FROM fatture INNER JOIN fornitori
+ON fatture.numero_fornitore=fornitori.numero_fornitore
+
+numero di fatture con iva 20% per anno
+SELECT EXTRACT(YEAR FROM fatture.data_fattura), COUNT (*)FROM fatture 
+WHERE fatture.iva=20 
+GROUP BY EXTRACT(YEAR FROM fatture.data_fattura) 
+
+numero fatture e somme importi per anno
+SELECT EXTRACT(YEAR FROM fatture.data_fattura), COUNT(*), SUM(fatture.importo) 
+FROM fatture GROUP BY EXTRACT(YEAR FROM fatture.data_fattura)
+
+anni con 2 o più fatture A
+SELECT EXTRACT(YEAR FROM fatture.data_fattura), COUNT(*) 
+FROM fatture WHERE tipologia='A' GROUP BY EXTRACT(YEAR FROM data_fattura) 
+HAVING COUNT (*)>2
+
+total fattura per regione
+SELECT SUM (fatture.importo), clienti.regione_residenza FROM fatture 
+INNER JOIN clienti ON fatture.id_cliente=clienti.numero_cliente 
+GROUP BY clienti.regione_residenza
+
+clienti dell'80 con una fattura > 50 euro
+SELECT COUNT (*) FROM clienti JOIN fatture 
+ON clienti.numero_cliente=fatture.id_cliente
+WHERE clienti.anno_di_nascita=1980 AND fatture.importo>50
+
+
+
+
+
+
+
+
